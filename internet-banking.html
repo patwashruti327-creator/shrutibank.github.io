@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Banking - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html">FD</a>
+                <a href="home-loan.html">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html" class="active">Net Banking</a>
+                <a href="secure-transactions.html">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html">Mobile</a>
+                <a href="fast-loan-approval.html">Fast Loans</a>
+                <a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>
+            </div>
+        </div>
+        <a href="fraud-detection.html" class="active" style="background: #f44336; color: white; border-radius: 40px; padding: 0.5rem 1.4rem;">🚨 Fraud Detection</a>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Internet Banking</h1>
+            <p>24/7 banking from the comfort of your home. Secure, fast, and convenient.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > Internet Banking
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section style="margin: 3rem 0;">
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-exchange-alt card-icon"></i>
+                    <h3>Fund Transfer</h3>
+                    <p>NEFT, RTGS, IMPS, and UPI transfers to any bank instantly.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-file-invoice card-icon"></i>
+                    <h3>Bill Payments</h3>
+                    <p>Pay electricity, water, gas, phone bills online.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-credit-card card-icon"></i>
+                    <h3>Card Services</h3>
+                    <p>Block card, set limits, request new card online.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-file-alt card-icon"></i>
+                    <h3>E-Statements</h3>
+                    <p>Download account statements and tax certificates.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-holding-usd card-icon"></i>
+                    <h3>Loan Services</h3>
+                    <p>Apply for loans, check eligibility, track status.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-percent card-icon"></i>
+                    <h3>Open FD/RD</h3>
+                    <p>Open Fixed Deposit or Recurring Deposit online.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <div class="login-ui-section" style="max-width: 500px; margin: 0 auto;">
+                <h2 style="color: #0a3d62; text-align: center;">Net Banking Login</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Access your account securely</p>
+                <form onsubmit="event.preventDefault(); alert('Demo Login')">
+                    <div class="form-group">
+                        <label>Username / Customer ID</label>
+                        <input type="text" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Captcha</label>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" placeholder="Enter code" style="flex: 1;">
+                            <div style="background: #f0f7ff; padding: 0.8rem 1rem; border-radius: 8px; font-weight: bold;">5A8B2</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                        <a href="#">Forgot Password?</a>
+                        <a href="#">New User? Register</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">How to Register</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">1</div>
+                    <h3>Visit Bank</h3>
+                    <p>Visit your home branch with account details</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">2</div>
+                    <h3>Get Credentials</h3>
+                    <p>Receive username and password via SMS/Email</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">3</div>
+                    <h3>Login & Change</h3>
+                    <p>Login and change password on first attempt</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">4</div>
+                    <h3>Start Banking</h3>
+                    <p>Access all internet banking features</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="savings-account.html">Savings Account</a>
+                    <a href="fixed-deposit.html">Fixed Deposit</a>
+                    <a href="home-loan.html">Home Loan</a>
+                    <a href="personal-loan.html">Personal Loan</a>
+                    <a href="credit-card.html">Credit Card</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="24-7-support.html"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="secure-transactions.html">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

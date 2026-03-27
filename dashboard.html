@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f0f5fe; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .welcome-card { background: linear-gradient(135deg, #0a3d62, #1e72b0); color: white; padding: 2rem; border-radius: 1.5rem; margin-bottom: 2rem; }
+        .balance-card { background: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+        .balance-amount { font-size: 2.5rem; font-weight: bold; color: #0a3d62; margin: 0.5rem 0; }
+        .transactions { background: white; padding: 1.5rem; border-radius: 1rem; }
+        .transactions ul { list-style: none; margin-top: 1rem; }
+        .transactions li { padding: 0.8rem 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .btn-logout { background: #f44336; color: white; border: none; padding: 0.5rem 1rem; border-radius: 2rem; cursor: pointer; margin-left: 1rem; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 1rem 2rem; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #0a3d62; text-decoration: none; }
+        .nav-links a { margin-left: 1rem; text-decoration: none; color: #333; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Shruti <span style="color:#1e72b0;">Bank</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#" id="logoutBtn" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container" id="dashboardContent">
+        <div style="text-align: center; margin-top: 50px;">
+            <i class="fas fa-spinner fa-spin"></i> Loading...
+        </div>
+    </div>
+
+    <script>
+        const userId = sessionStorage.getItem('userId');
+        if (!userId) {
+            window.location.href = 'index.html';
+        }
+
+        fetch(`/api/user/${userId}`)
+            .then(res => res.json())
+            .then(user => {
+                if (user.error) {
+                    document.getElementById('dashboardContent').innerHTML = `<p>Error loading user data: ${user.error}</p>`;
+                    return;
+                }
+                document.getElementById('dashboardContent').innerHTML = `
+                    <div class="welcome-card">
+                        <h2>Welcome back, ${user.name}!</h2>
+                        <p>Your dashboard</p>
+                    </div>
+                    <div class="balance-card">
+                        <h3>Account Balance</h3>
+                        <div class="balance-amount">₹${user.balance.toLocaleString()}</div>
+                        <p><strong>Account No:</strong> ${user.accountNo}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Mobile:</strong> ${user.mobile}</p>
+                    </div>
+                    <div class="transactions">
+                        <h3>Recent Transactions</h3>
+                        ${user.transactions.length ? `
+                            <ul>
+                                ${user.transactions.map(t => `<li><span>${t.date}</span> <span>${t.description}</span> <span>₹${Math.abs(t.amount)}</span></li>`).join('')}
+                            </ul>
+                        ` : '<p>No transactions yet.</p>'}
+                    </div>
+                `;
+            })
+            .catch(err => {
+                document.getElementById('dashboardContent').innerHTML = `<p>Failed to load dashboard. Make sure the backend is running at http://localhost:5000</p>`;
+                console.error(err);
+            });
+
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

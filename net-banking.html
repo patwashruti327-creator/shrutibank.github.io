@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Banking Login - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #0a3d62, #1e72b0);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .login-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .login-body {
+            padding: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e72b0;
+            box-shadow: 0 0 0 3px rgba(30,114,176,0.1);
+        }
+        .captcha-row {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .captcha-code {
+            background: #f1f5f9;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: 1px solid #e2e8f0;
+            color: #1e72b0;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #0a3d62, #1e72b0);
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30,114,176,0.3);
+        }
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .links a {
+            color: #1e72b0;
+            text-decoration: none;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+        .back-link a {
+            color: #1e72b0;
+            text-decoration: none;
+        }
+        .error-message {
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Net Banking</h1>
+            <p>Secure access to your account</p>
+        </div>
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Customer ID / Email / Mobile</label>
+                    <input type="text" id="username" placeholder="Enter your customer ID, email or mobile" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <div class="form-group">
+                    <label>Captcha</label>
+                    <div class="captcha-row">
+                        <input type="text" id="captchaInput" placeholder="Enter code" style="flex:1;">
+                        <div class="captcha-code" id="captchaCode">A5B8D</div>
+                    </div>
+                    <div id="captchaError" class="error-message">Invalid captcha</div>
+                </div>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+            <div class="links">
+                <a href="#" id="forgotPass">Forgot Password?</a>
+                <a href="#" id="register">Register for Net Banking</a>
+            </div>
+            <div class="back-link">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const captchaCode = document.getElementById('captchaCode').innerText;
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const captchaInput = document.getElementById('captchaInput').value.trim();
+            const captchaErr = document.getElementById('captchaError');
+
+            // Basic validation
+            if (!username || !password) {
+                alert('Please enter both Customer ID/Email and Password.');
+                return;
+            }
+
+            // Captcha validation
+            if (captchaInput !== captchaCode) {
+                captchaErr.classList.add('show');
+                return;
+            } else {
+                captchaErr.classList.remove('show');
+            }
+
+            // Send login request to backend
+            try {
+                const response = await fetch('http://localhost:5000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Login successful
+                    alert(`✅ Welcome ${result.name}!`);
+                    // Store user info in sessionStorage for later use (e.g., dashboard)
+                    sessionStorage.setItem('userId', result.user_id);
+                    sessionStorage.setItem('userName', result.name);
+                    // Redirect to dashboard (create a dashboard.html page later)
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // Login failed
+                    alert('❌ ' + result.error);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Server error. Is the backend running?');
+            }
+        });
+
+        document.getElementById('forgotPass').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Password reset link will be sent to your registered email.');
+        });
+
+        document.getElementById('register').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'open-account.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Loan - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html">FD</a>
+                <a href="home-loan.html" class="active">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html">Net Banking</a>
+                <a href="secure-transactions.html">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html">Mobile</a>
+                <a href="fast-loan-approval.html">Fast Loans</a>
+                <a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>
+            </div>
+        </div>
+        <a href="fraud-detection.html" class="active" style="background: #f44336; color: white; border-radius: 40px; padding: 0.5rem 1.4rem;">🚨 Fraud Detection</a>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Home Loan</h1>
+            <p>Make your dream home a reality with lowest interest rates and flexible repayment options.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > Home Loan
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section style="margin: 3rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Home Loan Features</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-percent card-icon"></i>
+                    <h3>Low Interest Rates</h3>
+                    <p>Starting from 8.50% p.a. with special offers for women and first-time buyers.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-clock card-icon"></i>
+                    <h3>Long Tenure</h3>
+                    <p>Repayment period up to 30 years with flexible EMI options.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-rupee-sign card-icon"></i>
+                    <h3>High Loan Amount</h3>
+                    <p>Get up to ₹5 Crore loan amount based on your eligibility.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-file-alt card-icon"></i>
+                    <h3>Minimal Documentation</h3>
+                    <p>Quick and easy documentation process with minimal paperwork.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">EMI Calculator</h2>
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group">
+                    <label>Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" value="5000000" oninput="calculateHomeLoanEMI()">
+                </div>
+                <div class="form-group">
+                    <label>Interest Rate (%)</label>
+                    <input type="number" id="interestRate" value="8.5" step="0.1" oninput="calculateHomeLoanEMI()">
+                </div>
+                <div class="form-group">
+                    <label>Tenure (Years)</label>
+                    <input type="number" id="loanTenure" value="20" oninput="calculateHomeLoanEMI()">
+                </div>
+                <div style="background: #f0f7ff; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    <p>Monthly EMI: <strong id="emiAmount">₹43,391</strong></p>
+                    <p>Total Interest: <strong id="totalInterest">₹54,13,840</strong></p>
+                    <p>Total Payment: <strong id="totalAmount">₹1,04,13,840</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Interest Rates</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Loan Amount</th>
+                            <th>Interest Rate (p.a.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Up to ₹30 Lakhs</td><td>8.50% - 9.00%</td></tr>
+                        <tr><td>₹30 Lakhs - ₹75 Lakhs</td><td>8.75% - 9.25%</td></tr>
+                        <tr><td>Above ₹75 Lakhs</td><td>9.00% - 9.50%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <div class="application-form">
+                <h2 style="color: #0a3d62; margin-bottom: 2rem;">Apply for Home Loan</h2>
+                <form onsubmit="event.preventDefault(); alert('Home Loan Application Submitted (Demo)')">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Income (₹)</label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Loan Amount Required (₹)</label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Location</label>
+                        <input type="text" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="savings-account.html">Savings Account</a>
+                    <a href="fixed-deposit.html">Fixed Deposit</a>
+                    <a href="home-loan.html">Home Loan</a>
+                    <a href="personal-loan.html">Personal Loan</a>
+                    <a href="credit-card.html">Credit Card</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="24-7-support.html"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="secure-transactions.html">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function calculateHomeLoanEMI() {
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 5000000;
+            const rate = parseFloat(document.getElementById('interestRate').value) || 8.5;
+            const years = parseFloat(document.getElementById('loanTenure').value) || 20;
+            
+            const monthlyRate = rate / (12 * 100);
+            const months = years * 12;
+            
+            const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+            const totalAmount = emi * months;
+            const totalInterest = totalAmount - amount;
+            
+            document.getElementById('emiAmount').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('totalInterest').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+            document.getElementById('totalAmount').textContent = '₹' + Math.round(totalAmount).toLocaleString('en-IN');
+        }
+        
+        calculateHomeLoanEMI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Transfer - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .transfer-container {
+            max-width: 600px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .transfer-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .transfer-header h1 {
+            color: #0a3d62;
+        }
+        
+        .transfer-type {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .type-btn {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .type-btn.active {
+            border-color: #667eea;
+            background: #f0f7ff;
+        }
+        
+        .type-btn i {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn-transfer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-transfer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="transfer-container">
+        <div class="transfer-header">
+            <h1>Fund Transfer</h1>
+            <p>Transfer money to any bank account</p>
+        </div>
+
+        <div id="successMsg" class="success-message">
+            <i class="fas fa-check-circle"></i> Transfer successful!
+        </div>
+
+        <div class="transfer-type">
+            <div class="type-btn active" onclick="selectType('IMPS')">
+                <i class="fas fa-bolt"></i>
+                <div>IMPS</div>
+            </div>
+            <div class="type-btn" onclick="selectType('NEFT')">
+                <i class="fas fa-clock"></i>
+                <div>NEFT</div>
+            </div>
+            <div class="type-btn" onclick="selectType('RTGS')">
+                <i class="fas fa-rocket"></i>
+                <div>RTGS</div>
+            </div>
+        </div>
+
+        <form onsubmit="handleTransfer(event)">
+            <div class="form-group">
+                <label>From Account</label>
+                <select class="form-control">
+                    <option>Savings Account (****4567) - ₹1,24,567</option>
+                    <option>Current Account (****7890) - ₹5,00,000</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Beneficiary Account Number</label>
+                <input type="text" placeholder="Enter account number" required>
+            </div>
+
+            <div class="form-group">
+                <label>IFSC Code</label>
+                <input type="text" placeholder="Enter IFSC code" required>
+            </div>
+
+            <div class="form-group">
+                <label>Beneficiary Name</label>
+                <input type="text" placeholder="Enter name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" placeholder="Enter amount" required>
+            </div>
+
+            <div class="form-group">
+                <label>Remarks (Optional)</label>
+                <input type="text" placeholder="Add remarks">
+            </div>
+
+            <button type="submit" class="btn-transfer">
+                <i class="fas fa-paper-plane"></i> Transfer
+            </button>
+        </form>
+
+        <div class="back-link">
+            <a href="dashboard.html">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function selectType(type) {
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+        
+        function handleTransfer(e) {
+            e.preventDefault();
+            document.getElementById('successMsg').style.display = 'block';
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

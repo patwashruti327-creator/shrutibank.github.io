@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Services - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .card-services-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .service-card {
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        
+        .service-card i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .card-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .limit-slider {
+            width: 100%;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="card-services-container">
+        <h1 style="text-align: center; color: #0a3d62;">Card Services</h1>
+
+        <div class="card-info">
+            <h3>Your Cards</h3>
+            <p>💳 Platinum Card (****4532) - Active</p>
+            <p>💳 Gold Card (****8921) - Active</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card" onclick="serviceAction('Block Card')">
+                <i class="fas fa-ban"></i>
+                <h3>Block Card</h3>
+                <p>Instantly block lost/stolen card</p>
+            </div>
+            <div class="service-card" onclick="serviceAction('Replace Card')">
+                <i class="fas fa-sync-alt"></i>
+                <h3>Replace Card</h3>
+                <p>Request new card</p>
+            </div>
+            <div class="service-card" onclick="serviceAction('Change PIN')">
+                <i class="fas fa-key"></i>
+                <h3>Change PIN</h3>
+                <p>Reset your ATM PIN</p>
+            </div>
+            <div class="service-card" onclick="serviceAction('Increase Limit')">
+                <i class="fas fa-chart-line"></i>
+                <h3>Increase Limit</h3>
+                <p>Request credit limit increase</p>
+            </div>
+            <div class="service-card" onclick="serviceAction('International Usage')">
+                <i class="fas fa-globe"></i>
+                <h3>International Usage</h3>
+                <p>Enable/Disable international transactions</p>
+            </div>
+            <div class="service-card" onclick="serviceAction('Reward Points')">
+                <i class="fas fa-gift"></i>
+                <h3>Reward Points</h3>
+                <p>Check reward points balance</p>
+            </div>
+        </div>
+
+        <div class="back-link" style="text-align: center;">
+            <a href="dashboard.html">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function serviceAction(service) {
+            alert(`✅ ${service} request submitted successfully!`);
+        }
+    </script>
+</body>
+</html>

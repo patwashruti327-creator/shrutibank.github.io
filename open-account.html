@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Account - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #f4f9ff;
+        }
+        
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #1e72b0;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 2rem;
+        }
+        
+        .login-btn {
+            background: #667eea;
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+        }
+        
+        .account-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .account-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .account-header h1 {
+            color: #0a3d62;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .progress-step {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        
+        .progress-step.active .step-number {
+            background: #667eea;
+            color: white;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group label span {
+            color: #f44336;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group input.error, .form-group select.error {
+            border-color: #f44336;
+        }
+        
+        .helper-text {
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+        
+        .error-message {
+            color: #f44336;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .btn-next, .btn-prev, .btn-submit {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-next, .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-next:hover, .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+        }
+        
+        .btn-prev {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .account-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .account-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .account-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .account-card.selected {
+            border-color: #667eea;
+            background: #f0f7ff;
+        }
+        
+        .account-card i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-box {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .review-box p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer {
+            background: #1e3a5f;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .back-home a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="account-container">
+        <div class="account-header">
+            <h1>Open Account</h1>
+            <p>Please fill all details carefully</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">
+                <div class="step-number">1</div>
+                <div>Account Type</div>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-number">2</div>
+                <div>Personal Details</div>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-number">3</div>
+                <div>Review & Submit</div>
+            </div>
+        </div>
+
+        <!-- STEP 1: Account Type -->
+        <div id="step1Content" class="form-section active">
+            <h3 style="margin-bottom: 1rem;">Select Account Type</h3>
+            <div class="account-types">
+                <div class="account-card" onclick="selectAccount('Savings Account')">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Savings</h3>
+                    <p>Zero balance</p>
+                </div>
+                <div class="account-card" onclick="selectAccount('Current Account')">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Current</h3>
+                    <p>For business</p>
+                </div>
+                <div class="account-card" onclick="selectAccount('Salary Account')">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Salary</h3>
+                    <p>Special benefits</p>
+                </div>
+            </div>
+            <div id="accountError" class="error-message">Please select an account type</div>
+            <button class="btn-next" onclick="validateStep1()">Next</button>
+        </div>
+
+        <!-- STEP 2: Personal Details -->
+        <div id="step2Content" class="form-section">
+            <h3 style="margin-bottom: 1rem;">Personal Details</h3>
+            
+            <div class="form-group">
+                <label>Full Name <span>*</span></label>
+                <input type="text" id="fullName" placeholder="Enter your full name" onblur="validateField('fullName')">
+                <div id="fullNameError" class="error-message">Name is required</div>
+            </div>
+
+            <div class="form-group">
+                <label>Email <span>*</span></label>
+                <input type="email" id="email" placeholder="e.g., name@example.com" onblur="validateField('email')">
+                <div id="emailError" class="error-message">Valid email required</div>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number <span>*</span></label>
+                <input type="tel" id="mobile" placeholder="10-digit number" maxlength="10" onblur="validateField('mobile')">
+                <div class="helper-text">Enter 10-digit mobile number</div>
+                <div id="mobileError" class="error-message">Valid 10-digit number required</div>
+            </div>
+
+            <div class="form-group">
+                <label>PAN Number <span>*</span></label>
+                <input type="text" id="pan" placeholder="e.g., ABCDE1234F" maxlength="10" onblur="validatePAN()">
+                <div class="helper-text">5 letters + 4 digits + 1 letter (e.g., ABCDE1234F)</div>
+                <div id="panError" class="error-message">Valid PAN required (e.g., ABCDE1234F)</div>
+            </div>
+
+            <div class="form-group">
+                <label>Aadhar Number <span>*</span></label>
+                <input type="text" id="aadhar" placeholder="12-digit number" maxlength="12" onblur="validateAadhar()">
+                <div class="helper-text">Enter 12-digit Aadhar number</div>
+                <div id="aadharError" class="error-message">Valid 12-digit Aadhar required</div>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth <span>*</span></label>
+                <input type="date" id="dob" onblur="validateDOB()">
+                <div id="dobError" class="error-message">Please select date of birth</div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender <span>*</span></label>
+                <select id="gender" onblur="validateField('gender')">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="genderError" class="error-message">Please select gender</div>
+            </div>
+
+            <div class="form-group">
+                <label>Address <span>*</span></label>
+                <textarea id="address" rows="2" placeholder="Enter your address" onblur="validateField('address')"></textarea>
+                <div id="addressError" class="error-message">Address is required</div>
+            </div>
+
+            <div class="form-group">
+                <label>City <span>*</span></label>
+                <input type="text" id="city" placeholder="Enter city" onblur="validateField('city')">
+                <div id="cityError" class="error-message">City is required</div>
+            </div>
+
+            <div class="form-group">
+                <label>PIN Code <span>*</span></label>
+                <input type="text" id="pincode" placeholder="6-digit PIN" maxlength="6" onblur="validatePincode()">
+                <div class="helper-text">Enter 6-digit PIN code</div>
+                <div id="pincodeError" class="error-message">Valid 6-digit PIN required</div>
+            </div>
+
+            <div class="checkbox-group" style="margin: 1.5rem 0;">
+                <input type="checkbox" id="terms" onchange="validateTerms()">
+                <label for="terms">I accept the Terms & Conditions <span>*</span></label>
+                <div id="termsError" class="error-message">You must accept terms</div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-prev" onclick="prevStep()">Previous</button>
+                <button class="btn-next" onclick="validateStep2()" id="step2Btn">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Review & Submit -->
+        <div id="step3Content" class="form-section">
+            <h3 style="margin-bottom: 1rem;">Review Your Details</h3>
+            
+            <div class="review-box" id="reviewDetails">
+                <p><strong>Account Type:</strong> <span id="reviewAccount">-</span></p>
+                <p><strong>Full Name:</strong> <span id="reviewName">-</span></p>
+                <p><strong>Email:</strong> <span id="reviewEmail">-</span></p>
+                <p><strong>Mobile:</strong> <span id="reviewMobile">-</span></p>
+                <p><strong>PAN:</strong> <span id="reviewPAN">-</span></p>
+                <p><strong>Aadhar:</strong> <span id="reviewAadhar">-</span></p>
+                <p><strong>Date of Birth:</strong> <span id="reviewDOB">-</span></p>
+                <p><strong>Gender:</strong> <span id="reviewGender">-</span></p>
+                <p><strong>Address:</strong> <span id="reviewAddress">-</span></p>
+                <p><strong>City:</strong> <span id="reviewCity">-</span></p>
+                <p><strong>PIN Code:</strong> <span id="reviewPincode">-</span></p>
+            </div>
+
+            <div class="checkbox-group" style="margin: 1.5rem 0;">
+                <input type="checkbox" id="confirmCheck" onchange="toggleSubmit()">
+                <label>I confirm that all details are correct</label>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-prev" onclick="prevStep()">Previous</button>
+                <button class="btn-submit" onclick="submitApplication()" id="submitBtn" disabled>Submit Application</button>
+            </div>
+        </div>
+
+        <div class="back-home">
+            <a href="index.html">← Back to Home</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let selectedAccount = '';
+
+        // ========== STEP 1 FUNCTIONS ==========
+        function selectAccount(type) {
+            selectedAccount = type;
+            
+            // Remove selected class from all cards
+            document.querySelectorAll('.account-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            event.currentTarget.classList.add('selected');
+            
+            // Hide error if any
+            document.getElementById('accountError').classList.remove('show');
+        }
+
+        function validateStep1() {
+            if (!selectedAccount) {
+                document.getElementById('accountError').classList.add('show');
+                return;
+            }
+            nextStep();
+        }
+
+        // ========== STEP 2 VALIDATIONS ==========
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorEl = document.getElementById(fieldId + 'Error');
+            
+            if (field.value.trim() === '') {
+                errorEl.classList.add('show');
+                return false;
+            } else {
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validatePAN() {
+            const pan = document.getElementById('pan').value.trim().toUpperCase();
+            const errorEl = document.getElementById('panError');
+            const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+            
+            if (pan === '') {
+                errorEl.classList.add('show');
+                errorEl.innerText = 'PAN is required';
+                return false;
+            } else if (!panRegex.test(pan)) {
+                errorEl.classList.add('show');
+                errorEl.innerText = 'Invalid PAN format (e.g., ABCDE1234F)';
+                return false;
+            } else {
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validateAadhar() {
+            const aadhar = document.getElementById('aadhar').value.trim();
+            const errorEl = document.getElementById('aadharError');
+            const aadharRegex = /^\d{12}$/;
+            
+            if (aadhar === '') {
+                errorEl.classList.add('show');
+                errorEl.innerText = 'Aadhar is required';
+                return false;
+            } else if (!aadharRegex.test(aadhar)) {
+                errorEl.classList.add('show');
+                errorEl.innerText = 'Aadhar must be 12 digits';
+                return false;
+            } else {
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validateDOB() {
+            const dob = document.getElementById('dob').value;
+            const errorEl = document.getElementById('dobError');
+            
+            if (!dob) {
+                errorEl.classList.add('show');
+                return false;
+            } else {
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validatePincode() {
+            const pincode = document.getElementById('pincode').value.trim();
+            const errorEl = document.getElementById('pincodeError');
+            const pincodeRegex = /^\d{6}$/;
+            
+            if (pincode === '') {
+                errorEl.classList.add('show');
+                errorEl.innerText = 'PIN code is required';
+                return false;
+            } else if (!pincodeRegex.test(pincode)) {
+                errorEl.classList.add('show');
+                errorEl.innerText = 'PIN code must be 6 digits';
+                return false;
+            } else {
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validateTerms() {
+            const terms = document.getElementById('terms').checked;
+            const errorEl = document.getElementById('termsError');
+            
+            if (!terms) {
+                errorEl.classList.add('show');
+                return false;
+            } else {
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validateStep2() {
+            const isValid = 
+                validateField('fullName') &&
+                validateField('email') &&
+                validateField('mobile') &&
+                validatePAN() &&
+                validateAadhar() &&
+                validateDOB() &&
+                validateField('gender') &&
+                validateField('address') &&
+                validateField('city') &&
+                validatePincode() &&
+                validateTerms();
+
+            if (isValid) {
+                // Update review section
+                document.getElementById('reviewAccount').innerText = selectedAccount;
+                document.getElementById('reviewName').innerText = document.getElementById('fullName').value;
+                document.getElementById('reviewEmail').innerText = document.getElementById('email').value;
+                document.getElementById('reviewMobile').innerText = document.getElementById('mobile').value;
+                document.getElementById('reviewPAN').innerText = document.getElementById('pan').value.toUpperCase();
+                document.getElementById('reviewAadhar').innerText = document.getElementById('aadhar').value;
+                document.getElementById('reviewDOB').innerText = document.getElementById('dob').value;
+                document.getElementById('reviewGender').innerText = document.getElementById('gender').value;
+                document.getElementById('reviewAddress').innerText = document.getElementById('address').value;
+                document.getElementById('reviewCity').innerText = document.getElementById('city').value;
+                document.getElementById('reviewPincode').innerText = document.getElementById('pincode').value;
+                
+                nextStep();
+            }
+        }
+
+        // ========== STEP 3 FUNCTIONS ==========
+        function toggleSubmit() {
+            const isChecked = document.getElementById('confirmCheck').checked;
+            document.getElementById('submitBtn').disabled = !isChecked;
+        }
+
+        function submitApplication() {
+            alert('✅ Application submitted successfully! Your account will be activated within 24 hours.');
+            window.location.href = 'index.html';
+        }
+
+        // ========== NAVIGATION ==========
+        function nextStep() {
+            if (currentStep < 3) {
+                document.getElementById(`step${currentStep}Content`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}Content`).classList.add('active');
+                document.getElementById(`step${currentStep}`).classList.add('active');
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}Content`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}Content`).classList.add('active');
+                document.getElementById(`step${currentStep}`).classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .balance-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .balance-amount {
+            font-size: 2.5rem;
+            color: #0a3d62;
+            font-weight: bold;
+        }
+        
+        .account-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .action-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .action-card i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .transactions {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .credit {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .debit {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .no-access {
+            text-align: center;
+            padding: 5rem;
+            background: white;
+            border-radius: 16px;
+        }
+        
+        .no-access i {
+            font-size: 5rem;
+            color: #f44336;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container" id="dashboard">
+        <!-- Dashboard will be populated by JavaScript -->
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="database.js"></script>
+    <script>
+        // Check if user is logged in
+        const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+        
+        if (!loggedInUser) {
+            // No user logged in - show access denied
+            document.getElementById('dashboard').innerHTML = `
+                <div class="no-access">
+                    <i class="fas fa-lock"></i>
+                    <h2>Access Denied</h2>
+                    <p>Please login to view your account details</p>
+                    <a href="login.html" class="btn btn-primary" style="margin-top: 1rem;">Go to Login</a>
+                </div>
+            `;
+        } else {
+            // User is logged in - show dashboard
+            displayDashboard(loggedInUser);
+        }
+
+        function displayDashboard(user) {
+            const dashboard = document.getElementById('dashboard');
+            
+            dashboard.innerHTML = `
+                <div class="welcome-card">
+                    <h1>Welcome back, ${user.name}! 👋</h1>
+                    <p>Last login: Today at ${new Date().toLocaleTimeString()}</p>
+                </div>
+
+                <div class="balance-card">
+                    <h3>Total Balance</h3>
+                    <div class="balance-amount">₹${user.balance.toLocaleString()}</div>
+                    <div class="account-info">
+                        <div class="info-item">
+                            <strong>Account No:</strong><br>
+                            ${user.accountNo}
+                        </div>
+                        <div class="info-item">
+                            <strong>Account Type:</strong><br>
+                            ${user.accountType}
+                        </div>
+                        <div class="info-item">
+                            <strong>Customer ID:</strong><br>
+                            ${user.customerId}
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <div class="action-card" onclick="alert('Transfer page will open')">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Transfer</h3>
+                    </div>
+                    <div class="action-card" onclick="alert('Bill payments page will open')">
+                        <i class="fas fa-file-invoice"></i>
+                        <h3>Pay Bills</h3>
+                    </div>
+                    <div class="action-card" onclick="alert('Card services page will open')">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Card Services</h3>
+                    </div>
+                    <div class="action-card" onclick="alert('Statement page will open')">
+                        <i class="fas fa-history"></i>
+                        <h3>Statement</h3>
+                    </div>
+                </div>
+
+                <div class="transactions">
+                    <h3>Recent Transactions</h3>
+                    ${user.transactions.map(t => `
+                        <div class="transaction-item">
+                            <div>
+                                <strong>${t.description}</strong><br>
+                                <small>${t.date}</small>
+                            </div>
+                            <div class="${t.type}">
+                                ${t.type === 'credit' ? '+' : '-'}₹${Math.abs(t.amount).toLocaleString()}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function logout() {
+            sessionStorage.removeItem('loggedInUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Banking - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #000;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            margin-right: 1rem;
+            transition: transform 0.2s;
+        }
+        .app-badge:hover {
+            transform: translateY(-2px);
+        }
+        .app-badge i {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+        .feature-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            margin: 3rem 0;
+        }
+        .qr-code {
+            background: white;
+            padding: 1rem;
+            border-radius: 16px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html">FD</a>
+                <a href="home-loan.html">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html">Net Banking</a>
+                <a href="secure-transactions.html">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html" class="active">Mobile</a>
+                <a href="fast-loan-approval.html">Fast Loans</a>
+                <a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>
+            </div>
+        </div>
+        <a href="fraud-detection.html" class="active" style="background: #f44336; color: white; border-radius: 40px; padding: 0.5rem 1.4rem;">🚨 Fraud Detection</a>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Mobile Banking App</h1>
+            <p>Bank on the go with our feature-rich mobile application. Available on iOS and Android.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > Mobile Banking
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section style="margin: 3rem 0; text-align: center;">
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: center;">
+                <div>
+                    <i class="fas fa-mobile-alt" style="font-size: 8rem; color: var(--accent);"></i>
+                </div>
+                <div style="text-align: left;">
+                    <h2 style="color: #0a3d62; margin-bottom: 1rem;">Shruti Bank Mobile App</h2>
+                    <p style="margin-bottom: 2rem;">4.5★ Rating | 10M+ Downloads | Secure & Free</p>
+                    <div>
+                        <a href="#" class="app-badge">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <small>Download on the</small><br>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="app-badge">
+                            <i class="fab fa-google-play"></i>
+                            <div>
+                                <small>Get it on</small><br>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Everything in Your Pocket</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-exchange-alt card-icon"></i>
+                    <h3>Instant Transfers</h3>
+                    <p>Send money instantly via UPI, IMPS, NEFT, or RTGS.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-qrcode card-icon"></i>
+                    <h3>Scan & Pay</h3>
+                    <p>Pay merchants easily by scanning QR codes.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line card-icon"></i>
+                    <h3>Track Expenses</h3>
+                    <p>Categorize and analyze your spending patterns.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-credit-card card-icon"></i>
+                    <h3>Card Control</h3>
+                    <p>Block/unblock cards, set limits, and manage PIN.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-file-invoice card-icon"></i>
+                    <h3>E-Statements</h3>
+                    <p>Download account statements anytime.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bell card-icon"></i>
+                    <h3>Smart Alerts</h3>
+                    <p>Get notifications for all transactions.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-holding-usd card-icon"></i>
+                    <h3>Investment</h3>
+                    <p>Open FD, RD, and invest in mutual funds.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-headset card-icon"></i>
+                    <h3>In-App Support</h3>
+                    <p>Chat with support directly from the app.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="feature-highlight">
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+                <div style="flex: 1;">
+                    <h2 style="color: white; font-size: 2rem;">New: UPI Lite & AutoPay</h2>
+                    <p style="margin: 1rem 0;">Make small payments without PIN. Set up recurring payments easily.</p>
+                    <ul style="list-style: none;">
+                        <li style="margin: 0.5rem 0;">✓ Instant UPI payments up to ₹500</li>
+                        <li style="margin: 0.5rem 0;">✓ AutoPay for bills and subscriptions</li>
+                        <li style="margin: 0.5rem 0;">✓ Create and manage mandates</li>
+                    </ul>
+                </div>
+                <div class="qr-code">
+                    <i class="fas fa-qrcode" style="font-size: 5rem;"></i>
+                    <p>Scan to Download</p>
+                </div>
+            </div>
+        </div>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">How to Get Started</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">1</div>
+                    <h3>Download App</h3>
+                    <p>Download from App Store or Google Play</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">2</div>
+                    <h3>Register</h3>
+                    <p>Use your account number and registered mobile</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 40px; height: 40px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">3</div>
+                    <h3>Start Banking</h3>
+                    <p>Access all features instantly</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="savings-account.html">Savings Account</a>
+                    <a href="fixed-deposit.html">Fixed Deposit</a>
+                    <a href="home-loan.html">Home Loan</a>
+                    <a href="personal-loan.html">Personal Loan</a>
+                    <a href="credit-card.html">Credit Card</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="24-7-support.html"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="secure-transactions.html">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Transactions - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .security-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .security-meter {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .security-meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 5px;
+            width: 95%;
+        }
+        .tip-card {
+            background: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html">FD</a>
+                <a href="home-loan.html">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html">Net Banking</a>
+                <a href="secure-transactions.html" class="active">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html">Mobile</a>
+                <a href="fast-loan-approval.html">Fast Loans</a>
+                <a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>
+            </div>
+        </div>
+        <a href="fraud-detection.html" class="active" style="background: #f44336; color: white; border-radius: 40px; padding: 0.5rem 1.4rem;">🚨 Fraud Detection</a>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <span class="security-badge"><i class="fas fa-shield-alt"></i> 256-Bit Encryption</span>
+            <h1>Secure Transactions</h1>
+            <p>Your security is our top priority. Multi-layer protection for all your transactions.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > Secure Transactions
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section style="margin: 3rem 0;">
+            <div class="card" style="text-align: center;">
+                <i class="fas fa-shield-virus" style="font-size: 4rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h2>Your Account Security Score</h2>
+                <div style="max-width: 400px; margin: 2rem auto;">
+                    <div class="security-meter">
+                        <div class="security-meter-fill"></div>
+                    </div>
+                    <p style="font-size: 1.5rem; font-weight: bold; color: #4CAF50;">95% Secure</p>
+                </div>
+                <a href="#" class="btn btn-primary" onclick="runSecurityCheck()">Run Security Check</a>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Advanced Security Features</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-lock card-icon"></i>
+                    <h3>256-Bit Encryption</h3>
+                    <p>Bank-grade encryption for all your data and transactions.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-fingerprint card-icon"></i>
+                    <h3>Two-Factor Authentication</h3>
+                    <p>Additional layer of security with OTP verification.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shield-alt card-icon"></i>
+                    <h3>Fraud Detection</h3>
+                    <p>AI-powered real-time fraud monitoring system.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-user-secret card-icon"></i>
+                    <h3>Privacy Protection</h3>
+                    <p>Your data is never shared without consent.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-clock card-icon"></i>
+                    <h3>Session Timeout</h3>
+                    <p>Auto logout after 10 minutes of inactivity.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-envelope card-icon"></i>
+                    <h3>Transaction Alerts</h3>
+                    <p>Instant alerts for all transactions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Security Tips</h2>
+            <div class="card-grid">
+                <div class="tip-card">
+                    <i class="fas fa-key" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <h4>Never Share Password</h4>
+                    <p>Bank never asks for your password or OTP via call or email.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-desktop" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <h4>Use Secure Network</h4>
+                    <p>Avoid public WiFi for banking transactions.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-sync-alt" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <h4>Regular Password Change</h4>
+                    <p>Change your password every 3 months.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-mobile-alt" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <h4>Keep App Updated</h4>
+                    <p>Always use the latest version of our mobile app.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Recent Security Activities</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Activity</th>
+                            <th>Device</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2024-01-15 10:30 AM</td>
+                            <td>Login Successful</td>
+                            <td>iPhone 14</td>
+                            <td>Mumbai, India</td>
+                            <td><span style="color: #10b981;">✓ Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>2024-01-15 09:15 AM</td>
+                            <td>Password Changed</td>
+                            <td>Windows PC</td>
+                            <td>Mumbai, India</td>
+                            <td><span style="color: #10b981;">✓ Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>2024-01-14 11:20 PM</td>
+                            <td>Failed Login Attempt</td>
+                            <td>Android Device</td>
+                            <td>Delhi, India</td>
+                            <td><span style="color: #f59e0b;">⚠ Blocked</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="savings-account.html">Savings Account</a>
+                    <a href="fixed-deposit.html">Fixed Deposit</a>
+                    <a href="home-loan.html">Home Loan</a>
+                    <a href="personal-loan.html">Personal Loan</a>
+                    <a href="credit-card.html">Credit Card</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="24-7-support.html"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="secure-transactions.html">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

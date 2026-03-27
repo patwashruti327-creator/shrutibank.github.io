@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shruti Bank – Trusted Digital Banking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f9ff;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        :root {
+            --primary: #0a3d62;
+            --primary-light: #3a6b9a;
+            --accent: #1e72b0;
+            --white: #ffffff;
+            --gray: #4b5563;
+            --light-bg: #f0f7ff;
+            --border-light: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,20,40,0.05);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .login-btn {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(30,114,176,0.3);
+            transition: all 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: #0f5a8a;
+            transform: scale(1.02);
+        }
+
+        .hero {
+            background: linear-gradient(105deg, var(--primary) 0%, #1b5583 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 550px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6f0ff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            border-left: 6px solid var(--accent);
+            padding-left: 1.2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-light);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(10,61,98,0.08);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-link:hover {
+            gap: 0.8rem;
+        }
+
+        .card {
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(10,61,98,0.2);
+            border-color: rgba(30,114,176,0.3);
+        }
+        .card-icon {
+            transition: transform 0.2s;
+        }
+        .card:hover .card-icon {
+            transform: scale(1.05);
+        }
+
+        .login-ui-section {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,30,60,0.1);
+            max-width: 480px;
+            margin: 3rem auto;
+        }
+
+        .login-ui-section h2 {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .login-ui-section .sub {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(30,114,176,0.15);
+        }
+
+        .login-ui-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-ui-btn:hover {
+            background: #0f5a8a;
+        }
+
+        .forgot-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .forgot-links a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #3a6b9a;
+            padding-bottom: 0.4rem;
+            display: inline-block;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #d1e0f0;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-icons a {
+            background: #1e5580;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #255f8d;
+            font-size: 0.85rem;
+            color: #bed9ff;
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e72b0;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html">FD</a>
+                <a href="home-loan.html">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html">Net Banking</a>
+                <a href="secure-transactions.html">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html">Mobile</a>
+                <a href="fast-loan-approval.html">Fast Loans</a>
+                <a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Shruti Bank – Trusted Digital Banking</h1>
+                <p>Experience seamless, secure & smart banking with India's most trusted financial partner.</p>
+                <div class="btn-group">
+                    <a href="open-account.html" class="btn btn-primary">Open Account</a>
+                    <a href="net-banking.html" class="btn btn-outline">Net Banking Login</a>
+                </div>
+            </div>
+            <div class="hero-illustration" style="flex: 0 0 280px; text-align: center;">
+                <i class="fas fa-university" style="font-size: 5rem;"></i>
+                <p style="margin-top: 1rem;">#BankingForTomorrow</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section>
+            <h2 class="section-title">Our Banking Services</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-piggy-bank"></i></div>
+                    <h3>Savings Account</h3>
+                    <p>High interest savings account with zero maintenance fees.</p>
+                    <a href="savings-account.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Fixed Deposit</h3>
+                    <p>Attractive interest rates with flexible tenors from 7 days to 10 years.</p>
+                    <a href="fixed-deposit.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-home"></i></div>
+                    <h3>Home Loan</h3>
+                    <p>Lowest interest rates on home loans with quick approval.</p>
+                    <a href="home-loan.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Personal Loan</h3>
+                    <p>Instant personal loans for your needs with flexible repayment.</p>
+                    <a href="personal-loan.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>Credit Card</h3>
+                    <p>Exclusive rewards, cashback, and lifestyle privileges.</p>
+                    <a href="credit-card.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Internet Banking</h3>
+                    <p>24/7 banking from anywhere with our secure digital platform.</p>
+                    <a href="internet-banking.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure Transactions</h3>
+                    <p>Bank-grade security with 256-bit encryption.</p>
+                    <a href="secure-transactions.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock assistance for all your banking needs.</p>
+                    <a href="24-7-support.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Banking</h3>
+                    <p>Bank on the go with our feature-rich mobile app.</p>
+                    <a href="mobile-banking.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Fast Loan Approval</h3>
+                    <p>Get loan approval in minutes with minimal documentation.</p>
+                    <a href="fast-loan-approval.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Why Choose Shruti Bank</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="card">
+                    <i class="fas fa-shield-alt card-icon"></i>
+                    <h3>Secure Transactions</h3>
+                    <p>End-to-end encryption & fraud monitoring.</p>
+                    <a href="secure-transactions.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-headset card-icon"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Call or chat – we're always here.</p>
+                    <a href="24-7-support.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-mobile-alt card-icon"></i>
+                    <h3>Mobile Banking</h3>
+                    <p>Powerful app with UPI, scan & pay.</p>
+                    <a href="mobile-banking.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-rocket card-icon"></i>
+                    <h3>Fast Loan Approval</h3>
+                    <p>Minimal documentation, disbursal in hours.</p>
+                    <a href="fast-loan-approval.html" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <div class="login-ui-section">
+            <h2>Net Banking Login</h2>
+            <div class="sub">Access your secure dashboard</div>
+            <form id="demoLoginForm" onsubmit="event.preventDefault(); alert('Demo Login')">
+                <div class="input-group">
+                    <label for="username">Username / Customer ID</label>
+                    <input type="text" id="username" placeholder="e.g. SHRUTI123">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="··········">
+                </div>
+                <button type="submit" class="login-ui-btn">Login <i class="fas fa-arrow-right"></i></button>
+                <div class="forgot-links">
+                    <a href="#">Forgot Password?</a>
+                    <a href="open-account.html">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Privacy & Terms</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Fair Practice Code</a>
+                    <a href="#">Grievance Redressal</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="#"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="#">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved. This is an original, non-SBI website for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        const footerYear = document.querySelector('.footer-bottom p');
+        if (footerYear) {
+            const currentYear = new Date().getFullYear();
+            footerYear.innerHTML = footerYear.innerHTML.replace('2025', currentYear);
+        }
+
+        // Back‑to‑top button visibility on scroll and initial state
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            function updateBackToTop() {
+                backToTop.classList.toggle('visible', window.scrollY > 300);
+            }
+            window.addEventListener('scroll', updateBackToTop);
+            // Check initial state
+            updateBackToTop();
+        }
+    </script>
+</body>
+</html>

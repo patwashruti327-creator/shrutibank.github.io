@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Loan Approval - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .approval-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 2rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+        .loan-calculator {
+            background: linear-gradient(135deg, #f6f9fc 0%, #e6f0fa 100%);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html">FD</a>
+                <a href="home-loan.html">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html">Net Banking</a>
+                <a href="secure-transactions.html">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html">Mobile</a>
+                <a href="fast-loan-approval.html" class="active">Fast Loans</a>
+               <a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>
+            </div>
+        </div>
+        <a href="fraud-detection.html" class="active" style="background: #f44336; color: white; border-radius: 40px; padding: 0.5rem 1.4rem;">🚨 Fraud Detection</a>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <span class="approval-badge"><i class="fas fa-bolt"></i> Approval in 5 Minutes</span>
+            <h1>Fast Loan Approval</h1>
+            <p>Get instant loan approval with minimal documentation. Disbursal within 24 hours.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > Fast Loan Approval
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section style="margin: 3rem 0;">
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-home card-icon"></i>
+                    <h3>Home Loan</h3>
+                    <p style="font-size: 2rem; color: #0a3d62;">8.50%</p>
+                    <p>Interest rate starting from</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Up to ₹5 Cr loan</li>
+                        <li><i class="fas fa-check-circle"></i> 30 years tenure</li>
+                    </ul>
+                    <a href="home-loan.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-user-tie card-icon"></i>
+                    <h3>Personal Loan</h3>
+                    <p style="font-size: 2rem; color: #0a3d62;">10.99%</p>
+                    <p>Interest rate starting from</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Up to ₹25 Lakhs</li>
+                        <li><i class="fas fa-check-circle"></i> 5 years tenure</li>
+                    </ul>
+                    <a href="personal-loan.html" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-car card-icon"></i>
+                    <h3>Car Loan</h3>
+                    <p style="font-size: 2rem; color: #0a3d62;">7.99%</p>
+                    <p>Interest rate starting from</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Up to ₹50 Lakhs</li>
+                        <li><i class="fas fa-check-circle"></i> 7 years tenure</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-graduation-cap card-icon"></i>
+                    <h3>Education Loan</h3>
+                    <p style="font-size: 2rem; color: #0a3d62;">8.25%</p>
+                    <p>Interest rate starting from</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Up to ₹1.5 Cr</li>
+                        <li><i class="fas fa-check-circle"></i> 15 years tenure</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Apply Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">EMI Calculator</h2>
+            <div class="loan-calculator">
+                <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <div class="form-group">
+                            <label>Loan Amount (₹)</label>
+                            <input type="range" id="calcAmount" min="100000" max="10000000" step="100000" value="500000" oninput="updateCalculator()">
+                            <input type="number" id="amountDisplay" value="500000" onchange="syncCalculator()">
+                        </div>
+                        <div class="form-group">
+                            <label>Interest Rate (%)</label>
+                            <input type="range" id="calcRate" min="7" max="15" step="0.1" value="10.5" oninput="updateCalculator()">
+                            <input type="number" id="rateDisplay" value="10.5" step="0.1" onchange="syncCalculator()">
+                        </div>
+                        <div class="form-group">
+                            <label>Tenure (Years)</label>
+                            <input type="range" id="calcTenure" min="1" max="30" value="5" oninput="updateCalculator()">
+                            <input type="number" id="tenureDisplay" value="5" onchange="syncCalculator()">
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: 2rem;">
+                        <h3>Monthly EMI</h3>
+                        <p style="font-size: 3rem; color: var(--accent);" id="emiResult">₹10,742</p>
+                        <p>Total Interest: <span id="totalInterest">₹1,44,520</span></p>
+                        <p>Total Payment: <span id="totalPayment">₹6,44,520</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Fast Approval Process</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <h3>1. Apply Online</h3>
+                    <p>Fill the online application form in just 2 minutes</p>
+                    <small class="approval-badge">2 minutes</small>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <h3>2. Upload Documents</h3>
+                    <p>Upload KYC, income proof, and other documents</p>
+                    <small class="approval-badge">5 minutes</small>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <h3>3. Instant Verification</h3>
+                    <p>AI-powered document verification and credit check</p>
+                    <small class="approval-badge">2 minutes</small>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <h3>4. Loan Approval</h3>
+                    <p>Get instant approval and offer letter</p>
+                    <small class="approval-badge">1 minute</small>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <h3>5. Disbursal</h3>
+                    <p>Funds credited to your account within 24 hours</p>
+                    <small class="approval-badge">24 hours</small>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Apply for Instant Loan</h2>
+            <div class="application-form">
+                <form onsubmit="event.preventDefault(); alert('Loan application submitted! You will receive approval within 5 minutes.')">
+                    <div class="form-group">
+                        <label>Loan Type</label>
+                        <select required>
+                            <option>Home Loan</option>
+                            <option>Personal Loan</option>
+                            <option>Car Loan</option>
+                            <option>Education Loan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Income (₹)</label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Loan Amount (₹)</label>
+                        <input type="number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Check Eligibility & Apply</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="savings-account.html">Savings Account</a>
+                    <a href="fixed-deposit.html">Fixed Deposit</a>
+                    <a href="home-loan.html">Home Loan</a>
+                    <a href="personal-loan.html">Personal Loan</a>
+                    <a href="credit-card.html">Credit Card</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="24-7-support.html"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="secure-transactions.html">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function updateCalculator() {
+            const amount = document.getElementById('calcAmount').value;
+            const rate = document.getElementById('calcRate').value;
+            const tenure = document.getElementById('calcTenure').value;
+            
+            document.getElementById('amountDisplay').value = amount;
+            document.getElementById('rateDisplay').value = rate;
+            document.getElementById('tenureDisplay').value = tenure;
+            
+            calculateEMI(amount, rate, tenure);
+        }
+        
+        function syncCalculator() {
+            const amount = document.getElementById('amountDisplay').value;
+            const rate = document.getElementById('rateDisplay').value;
+            const tenure = document.getElementById('tenureDisplay').value;
+            
+            document.getElementById('calcAmount').value = amount;
+            document.getElementById('calcRate').value = rate;
+            document.getElementById('calcTenure').value = tenure;
+            
+            calculateEMI(amount, rate, tenure);
+        }
+        
+        function calculateEMI(amount, rate, tenure) {
+            const monthlyRate = rate / (12 * 100);
+            const months = tenure * 12;
+            
+            const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+            const totalPayment = emi * months;
+            const totalInterest = totalPayment - amount;
+            
+            document.getElementById('emiResult').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('totalInterest').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+            document.getElementById('totalPayment').textContent = '₹' + Math.round(totalPayment).toLocaleString('en-IN');
+        }
+        
+        updateCalculator();
+    </script>
+</body>
+</html>

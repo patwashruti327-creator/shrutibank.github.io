@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Deposit - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="savings-account.html">Savings</a>
+                <a href="fixed-deposit.html" class="active">FD</a>
+                <a href="home-loan.html">Home Loan</a>
+                <a href="personal-loan.html">Personal Loan</a>
+                <a href="credit-card.html">Credit Card</a>
+                <a href="internet-banking.html">Net Banking</a>
+                <a href="secure-transactions.html">Security</a>
+                <a href="24-7-support.html">Support</a>
+                <a href="mobile-banking.html">Mobile</a>
+                <a href="fast-loan-approval.html">Fast Loans</a>
+<a href="login.html" class="login-btn"><i class="fas fa-user-circle"></i> Login</a>            </div>
+        </div>
+        <a href="fraud-detection.html" class="active" style="background: #f44336; color: white; border-radius: 40px; padding: 0.5rem 1.4rem;">🚨 Fraud Detection</a>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Fixed Deposit</h1>
+            <p>Lock your savings at high interest rates. Flexible tenors from 7 days to 10 years.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > Fixed Deposit
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section style="margin: 3rem 0;">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="color: #0a3d62; margin-bottom: 1.5rem;">FD Calculator</h2>
+                <div class="form-group">
+                    <label>Deposit Amount (₹)</label>
+                    <input type="number" id="amount" value="100000" oninput="calculateFD()">
+                </div>
+                <div class="form-group">
+                    <label>Tenor (months)</label>
+                    <input type="number" id="tenor" value="12" oninput="calculateFD()">
+                </div>
+                <div class="form-group">
+                    <label>Interest Rate (%)</label>
+                    <input type="number" id="rate" value="6.5" readonly>
+                </div>
+                <div style="background: #f0f7ff; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    <p>Maturity Amount: <strong id="maturity">₹106,500</strong></p>
+                    <p>Interest Earned: <strong id="interest">₹6,500</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Fixed Deposit Interest Rates</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tenor</th>
+                            <th>General Public</th>
+                            <th>Senior Citizens</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>7 - 14 days</td><td>3.50%</td><td>4.00%</td></tr>
+                        <tr><td>15 - 30 days</td><td>4.00%</td><td>4.50%</td></tr>
+                        <tr><td>31 - 45 days</td><td>4.50%</td><td>5.00%</td></tr>
+                        <tr><td>46 - 90 days</td><td>5.00%</td><td>5.50%</td></tr>
+                        <tr><td>91 - 180 days</td><td>5.50%</td><td>6.00%</td></tr>
+                        <tr><td>181 days - 1 year</td><td>6.00%</td><td>6.50%</td></tr>
+                        <tr><td>1 year - 3 years</td><td>6.50%</td><td>7.00%</td></tr>
+                        <tr><td>3 years - 5 years</td><td>6.75%</td><td>7.25%</td></tr>
+                        <tr><td>5 years - 10 years</td><td>7.00%</td><td>7.50%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="color: #0a3d62; margin-bottom: 2rem;">Open Fixed Deposit</h2>
+            <div class="application-form">
+                <form onsubmit="event.preventDefault(); alert('FD Application Submitted (Demo)')">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deposit Amount (₹)</label>
+                        <input type="number" min="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tenor (months)</label>
+                        <select required>
+                            <option>3 months</option>
+                            <option>6 months</option>
+                            <option>1 year</option>
+                            <option>2 years</option>
+                            <option>3 years</option>
+                            <option>5 years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nominee Name</label>
+                        <input type="text">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="savings-account.html">Savings Account</a>
+                    <a href="fixed-deposit.html">Fixed Deposit</a>
+                    <a href="home-loan.html">Home Loan</a>
+                    <a href="personal-loan.html">Personal Loan</a>
+                    <a href="credit-card.html">Credit Card</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <a href="24-7-support.html"><i class="fas fa-phone-alt"></i> 1800 123 4567</a>
+                    <a href="#"><i class="fas fa-envelope"></i> support@shrutibank.co.in</a>
+                    <a href="#">Locate Branch</a>
+                    <a href="secure-transactions.html">Report Fraud</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

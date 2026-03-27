@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Statement - Shruti Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .statement-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .date-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .export-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .statement-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .statement-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .statement-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .credit {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .debit {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .balance-info {
+            background: #f0f7ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Shruti <span>Bank</span></a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="statement-container">
+        <h1 style="text-align: center; color: #0a3d62;">Account Statement</h1>
+
+        <div class="balance-info">
+            <p><strong>Account Number:</strong> 1234567890 | <strong>Account Type:</strong> Savings</p>
+            <p><strong>Current Balance:</strong> ₹1,24,567.89</p>
+        </div>
+
+        <div class="filter-section">
+            <h3>Filter Statement</h3>
+            <div class="date-fields">
+                <div>
+                    <label>From Date</label>
+                    <input type="date" class="form-control" value="2024-01-01">
+                </div>
+                <div>
+                    <label>To Date</label>
+                    <input type="date" class="form-control" value="2024-01-31">
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="filterStatement()">Apply Filter</button>
+                <button class="export-btn" onclick="exportStatement()"><i class="fas fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+
+        <table class="statement-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>15 Jan 2024</td>
+                    <td>Amazon.in</td>
+                    <td class="debit">₹1,299</td>
+                    <td>-</td>
+                    <td>₹1,24,567</td>
+                </tr>
+                <tr>
+                    <td>14 Jan 2024</td>
+                    <td>Salary Credit</td>
+                    <td>-</td>
+                    <td class="credit">₹45,000</td>
+                    <td>₹1,25,866</td>
+                </tr>
+                <tr>
+                    <td>12 Jan 2024</td>
+                    <td>Electricity Bill</td>
+                    <td class="debit">₹2,500</td>
+                    <td>-</td>
+                    <td>₹80,866</td>
+                </tr>
+                <tr>
+                    <td>10 Jan 2024</td>
+                    <td>Starbucks</td>
+                    <td class="debit">₹450</td>
+                    <td>-</td>
+                    <td>₹83,366</td>
+                </tr>
+                <tr>
+                    <td>05 Jan 2024</td>
+                    <td>Transfer to Rohan</td>
+                    <td class="debit">₹5,000</td>
+                    <td>-</td>
+                    <td>₹83,816</td>
+                </tr>
+                <tr>
+                    <td>01 Jan 2024</td>
+                    <td>Opening Balance</td>
+                    <td>-</td>
+                    <td class="credit">₹88,816</td>
+                    <td>₹88,816</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="back-link" style="text-align: center; margin-top: 2rem;">
+            <a href="dashboard.html">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2025 Shruti Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filterStatement() {
+            alert('Filter applied (Demo)');
+        }
+        
+        function exportStatement() {
+            alert('Downloading statement... (Demo)');
+        }
+    </script>
+</body>
+</html>

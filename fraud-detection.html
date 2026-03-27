@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Portal - Fraud Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #f8fafc; color: #0f172a; }
+        
+        /* Top Bar */
+        .top-bar { background: white; padding: 0.75rem 5%; display: flex; justify-content: space-between; border-bottom: 1px solid #e2e8f0; }
+        
+        /* Navbar */
+        .navbar { background: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #1e3a8a; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: #475569; cursor: pointer; }
+        .nav-links a:hover { color: #2563eb; }
+        .logout-btn { background: #dc2626; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 2rem; cursor: pointer; margin-left: 1rem; }
+        
+        /* Alert Banner */
+        .alert-banner { background: #fee2e2; margin: 1rem 5%; padding: 1rem 2rem; border-radius: 0.75rem; display: flex; align-items: center; gap: 1rem; border-left: 4px solid #dc2626; }
+        
+        /* Container */
+        .container { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin: 2rem 5%; }
+        
+        /* Cards */
+        .card { background: white; border-radius: 1.5rem; padding: 1.8rem; border: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+        .card-header h2 { font-size: 1.3rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; }
+        .active-badge { background: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 40px; font-size: 0.7rem; }
+        
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; }
+        .stat-value { font-size: 1.8rem; font-weight: 700; }
+        .accuracy-badge { background: #f1f5f9; padding: 0.4rem 0.8rem; border-radius: 2rem; }
+        
+        /* Forms */
+        .quick-fill { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+        .quick-btn { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 0.5rem 1.2rem; border-radius: 2rem; cursor: pointer; }
+        .form-row { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .form-input { background: white; border: 1px solid #e2e8f0; border-radius: 2rem; padding: 0.8rem 1.2rem; width: 100%; }
+        .currency-input { display: flex; align-items: center; border: 1px solid #e2e8f0; border-radius: 2rem; overflow: hidden; }
+        .currency-symbol { background: #f1f5f9; padding: 0.8rem 1rem; }
+        .analyze-main-btn { background: #1e3a8a; color: white; border: none; padding: 1rem; width: 100%; border-radius: 2rem; font-size: 1rem; font-weight: 600; cursor: pointer; margin: 1.5rem 0; }
+        
+        /* Result */
+        .result-placeholder { background: #f8fafc; border-radius: 1rem; padding: 2rem; text-align: center; color: #94a3b8; border: 1px dashed #cbd5e1; }
+        .result-card { background: #f8fafc; border-radius: 1rem; padding: 1.5rem; margin-top: 1rem; border-left: 4px solid #10b981; display: none; }
+        .risk-badge { display: inline-block; padding: 0.3rem 1rem; background: #d1fae5; color: #065f46; border-radius: 2rem; margin-bottom: 1rem; }
+        
+        /* Quick Links */
+        .quick-links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; margin: 1rem 0; }
+        .quick-link-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem; background: #f8fafc; border-radius: 1rem; text-decoration: none; color: #1e293b; cursor: pointer; }
+        
+        /* Table */
+        .table-card { background: white; border-radius: 1.5rem; padding: 1.8rem; margin: 1.5rem 5%; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 1rem 0.5rem; color: #64748b; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 1rem 0.5rem; border-bottom: 1px solid #f1f5f9; }
+        
+        /* Login Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+        .modal-content { background: white; border-radius: 2rem; padding: 2rem; width: 90%; max-width: 400px; }
+        .modal input { width: 100%; padding: 1rem; margin: 1rem 0; border: 1px solid #e2e8f0; border-radius: 1rem; }
+        .modal button { width: 100%; padding: 1rem; background: #1e3a8a; color: white; border: none; border-radius: 2rem; cursor: pointer; }
+        .close { float: right; font-size: 1.5rem; cursor: pointer; }
+        .demo-creds { margin-top: 1rem; padding: 1rem; background: #f1f5f9; border-radius: 1rem; font-size: 0.9rem; }
+        
+        /* Content sections */
+        .page-content { display: none; padding: 2rem 5%; }
+        .page-content.active { display: block; }
+        
+        .footer { background: white; padding: 2rem 5%; text-align: center; border-top: 1px solid #e2e8f0; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div>English | हिंदी</div>
+        <div>Credit Card Fraud Detection · AI-Powered Fraud Prevention Portal</div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-shield-alt"></i> Secure Portal</div>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('services')">Services</a>
+            <a onclick="showPage('faq')">FAQ</a>
+            <a onclick="showPage('help')">Help</a>
+            <a onclick="showPage('contact')">Contact Us</a>
+            <span id="userDisplay" style="color:#1e3a8a; font-weight:600; display:none;"></span>
+            <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            <button class="logout-btn" id="loginBtn" onclick="showLoginModal()">Login</button>
+        </div>
+    </nav>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div><strong>Security Alert:</strong> Never share your OTP, PIN or card details with anyone. Report suspicious activity at <strong>1930</strong>.</div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideLoginModal()">&times;</span>
+            <h2>Analyst Login</h2>
+            <div id="loginError" style="color:red; margin-bottom:1rem;"></div>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="handleLogin()">Login</button>
+            <div class="demo-creds">
+                <strong>Demo:</strong> username: <code>shrutik</code> | password: <code>shruti@123</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page (Fraud Detection Dashboard) -->
+    <div id="homePage" class="page-content active">
+        <div class="container">
+            <!-- Left Column -->
+            <div class="left-column">
+                <div class="card">
+                    <div class="card-header"><h2><i class="fas fa-user-tie"></i> ANALYST LOGIN</h2></div>
+                    <p style="color:#64748b; margin-bottom:1.5rem;">Analyze individual card transactions in real-time using AI-powered fraud detection algorithms.</p>
+                    <button class="analyze-main-btn" style="width:auto; padding:0.8rem 2rem;" onclick="document.getElementById('analyzer').scrollIntoView({behavior:'smooth'})">ANALYZE TRANSACTION</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header"><h2><i class="fas fa-chart-pie"></i> ADMIN DASHBOARD</h2><span class="active-badge">Active</span></div>
+                    <p style="color:#64748b; margin-bottom:1.5rem;">View comprehensive fraud reports, statistics, and transaction history for your institution.</p>
+                    <button class="analyze-main-btn" style="width:auto; padding:0.8rem 2rem; background:#1e293b;">VIEW REPORTS</button>
+                    
+                    <div class="stats-grid">
+                        <div><div class="stat-label">Total Analyzed</div><div class="stat-value">4</div></div>
+                        <div><div class="stat-label">Fraud Detected</div><div class="stat-value" style="color:#dc2626;">0</div></div>
+                        <div><div class="stat-label">Safe</div><div class="stat-value" style="color:#10b981;">4</div></div>
+                        <div><div class="stat-label">Accuracy</div><div class="accuracy-badge">9730.0%</div></div>
+                    </div>
+                </div>
+                
+                <div class="card" id="analyzer">
+                    <h3 style="margin-bottom:1rem;">Analyze Transaction</h3>
+                    <div class="quick-fill">
+                        <button class="quick-btn" onclick="quickFill('normal')">Normal Purchase</button>
+                        <button class="quick-btn" onclick="quickFill('large')">Large Online</button>
+                        <button class="quick-btn" onclick="quickFill('high')">High Risk</button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <input type="text" class="form-input" id="cardLast4" placeholder="e.g. 4242" value="5452">
+                        <div class="currency-input"><span class="currency-symbol">₹</span><input type="number" id="amount" value="5152152"></div>
+                        <input type="text" class="form-input" id="merchant" placeholder="e.g. Whole Foods Market" value="market">
+                    </div>
+                    
+                    <div class="form-row">
+                        <select class="form-input" id="category">
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Food & Dining">Food & Dining</option>
+                            <option value="Shopping">Shopping</option>
+                        </select>
+                        <select class="form-input" id="type">
+                            <option value="Online">Online</option>
+                            <option value="In-store">In-store</option>
+                            <option value="ATM Withdrawal">ATM Withdrawal</option>
+                        </select>
+                        <input type="text" class="form-input" id="location" placeholder="City, Country" value="delhi">
+                    </div>
+                    
+                    <button class="analyze-main-btn" onclick="analyzeTransaction()">ANALYZE TRANSACTION</button>
+                    
+                    <div class="security-note" style="display:flex; align-items:center; gap:0.5rem; color:#64748b;">
+                        <i class="fas fa-lock"></i> All data is processed securely using 256-bit encryption
+                    </div>
+                    
+                    <div id="resultPlaceholder" class="result-placeholder">
+                        <i class="fas fa-chart-line" style="font-size:2rem; margin-bottom:0.5rem;"></i>
+                        <p>No Analysis Yet</p>
+                        <p style="font-size:0.85rem;">Fill in the transaction form and click "Analyze Transaction" to see the fraud detection result.</p>
+                    </div>
+                    
+                    <div id="analysisResult" class="result-card">
+                        <span class="risk-badge" id="riskBadge">Low Risk</span>
+                        <div class="result-grid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:1rem;">
+                            <div><span class="result-label">Card No.</span><div class="result-value" id="resultCard">•••• •••• •••• 5452</div></div>
+                            <div><span class="result-label">Amount</span><div class="result-value" id="resultAmount">₹51,52,152.00</div></div>
+                            <div><span class="result-label">Merchant</span><div class="result-value" id="resultMerchant">market</div></div>
+                            <div><span class="result-label">Type</span><div class="result-value" id="resultType">Online</div></div>
+                            <div><span class="result-label">Location</span><div class="result-value" id="resultLocation">delhi</div></div>
+                        </div>
+                        <div class="risk-factors" id="riskFactors" style="margin-top:1rem; padding-top:1rem; border-top:1px dashed #cbd5e1; color:#b45309;">⚠ Unusually large amount</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="right-column">
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Quick Links</h3>
+                    <div class="quick-links-grid">
+                        <a class="quick-link-item"><i class="fas fa-ban"></i> Block Card</a>
+                        <a class="quick-link-item"><i class="fas fa-exclamation-triangle"></i> Report Fraud</a>
+                        <a class="quick-link-item"><i class="fas fa-phone-alt"></i> Cyber Crime Helpline</a>
+                        <a class="quick-link-item"><i class="fas fa-file-invoice"></i> View Statement</a>
+                        <a class="quick-link-item"><i class="fas fa-sliders-h"></i> Card Limits</a>
+                        <a class="quick-link-item"><i class="fas fa-shield-alt"></i> Security Tips</a>
+                        <a class="quick-link-item"><i class="fas fa-headset"></i> Contact Support</a>
+                        <a class="quick-link-item"><i class="fas fa-question-circle"></i> FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-bottom:1rem;">Security Tips</h3>
+                    <ul style="list-style:none;">
+                        <li style="padding:0.5rem 0; display:flex; align-items:center; gap:0.5rem; border-bottom:1px solid #f1f5f9;"><i class="fas fa-check-circle" style="color:#10b981;"></i> Never share OTP with anyone</li>
+                        <li style="padding:0.5rem 0; display:flex; align-items:center; gap:0.5rem; border-bottom:1px solid #f1f5f9;"><i class="fas fa-check-circle" style="color:#10b981;"></i> Use strong passwords</li>
+                        <li style="padding:0.5rem 0; display:flex; align-items:center; gap:0.5rem; border-bottom:1px solid #f1f5f9;"><i class="fas fa-check-circle" style="color:#10b981;"></i> Enable transaction alerts</li>
+                        <li style="padding:0.5rem 0; display:flex; align-items:center; gap:0.5rem;"><i class="fas fa-check-circle" style="color:#10b981;"></i> Check statements regularly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Transaction Table -->
+        <div class="table-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3>Transaction History</h3>
+                <span style="color:#64748b; background:#f1f5f9; padding:0.3rem 0.8rem; border-radius:2rem;">4 records</span>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Date/Time</th><th>Card No.</th><th>Merchant</th><th>Amount</th><th>Type</th><th>Score</th><th>Risk Level</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>05 Mar, 10:43 pm</td><td>•••• 5452</td><td>market<br><small style="color:#64748b;">Healthcare</small></td><td>₹51,52,152.00</td><td>Online</td><td>30</td><td><span style="background:#d1fae5; color:#065f46; padding:0.2rem 0.8rem; border-radius:2rem;">Low</span></td></tr>
+                    <tr><td>05 Mar, 10:12 pm</td><td>•••• 8520</td><td>super market<br><small style="color:#64748b;">Other</small></td><td>₹6.00</td><td>ATM Withdrawal</td><td>0</td><td><span style="background:#d1fae5; color:#065f46; padding:0.2rem 0.8rem; border-radius:2rem;">Low</span></td></tr>
+                    <tr><td>05 Mar, 10:08 pm</td><td>•••• 8520</td><td>super market<br><small style="color:#64748b;">Other</small></td><td>₹65,462.00</td><td>ATM Withdrawal</td><td>30</td><td><span style="background:#d1fae5; color:#065f46; padding:0.2rem 0.8rem; border-radius:2rem;">Low</span></td></tr>
+                    <tr><td>05 Mar, 10:01 pm</td><td>•••• 8965</td><td>super market<br><small style="color:#64748b;">Food & Dining</small></td><td>₹6,546.00</td><td>In-store</td><td>30</td><td><span style="background:#d1fae5; color:#065f46; padding:0.2rem 0.8rem; border-radius:2rem;">Low</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="servicesPage" class="page-content">
+        <div style="max-width:1200px; margin:2rem auto; padding:0 2rem;">
+            <h1 style="font-size:2.5rem; color:#1e3a8a; margin-bottom:2rem;">Our Services</h1>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:2rem;">
+                <div class="card" style="text-align:center;"><i class="fas fa-credit-card" style="font-size:3rem; color:#2563eb; margin-bottom:1rem;"></i><h3>Card Fraud Detection</h3><p>Real-time AI monitoring for all transactions.</p></div>
+                <div class="card" style="text-align:center;"><i class="fas fa-chart-line" style="font-size:3rem; color:#2563eb; margin-bottom:1rem;"></i><h3>Risk Analysis</h3><p>Detailed risk scoring and reporting.</p></div>
+                <div class="card" style="text-align:center;"><i class="fas fa-bell" style="font-size:3rem; color:#2563eb; margin-bottom:1rem;"></i><h3>Instant Alerts</h3><p>SMS/email alerts for suspicious activity.</p></div>
+                <div class="card" style="text-align:center;"><i class="fas fa-lock" style="font-size:3rem; color:#2563eb; margin-bottom:1rem;"></i><h3>Secure Portal</h3><p>256-bit encrypted data transmission.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Page -->
+    <div id="faqPage" class="page-content">
+        <div style="max-width:800px; margin:2rem auto; padding:0 2rem;">
+            <h1 style="font-size:2.5rem; color:#1e3a8a; margin-bottom:2rem;">Frequently Asked Questions</h1>
+            <div class="card" style="margin-bottom:1rem;"><div style="font-weight:600; margin-bottom:0.5rem;">How does fraud detection work?</div><div style="color:#475569;">Our AI analyzes transaction patterns in real-time.</div></div>
+            <div class="card" style="margin-bottom:1rem;"><div style="font-weight:600; margin-bottom:0.5rem;">Is my data secure?</div><div style="color:#475569;">Yes, we use 256-bit SSL encryption.</div></div>
+            <div class="card" style="margin-bottom:1rem;"><div style="font-weight:600; margin-bottom:0.5rem;">What should I do if I see a suspicious transaction?</div><div style="color:#475569;">Immediately report via the "Report Fraud" link.</div></div>
+        </div>
+    </div>
+
+    <!-- Help Page -->
+    <div id="helpPage" class="page-content">
+        <div style="max-width:800px; margin:2rem auto; padding:0 2rem;">
+            <h1 style="font-size:2.5rem; color:#1e3a8a; margin-bottom:2rem;">Help Center</h1>
+            <div class="card" style="margin-bottom:1rem;"><h3><i class="fas fa-phone-alt"></i> Customer Support</h3><p>Call us at <strong>1930</strong> (Cyber Crime Helpline) or email <strong>support@secureportal.in</strong></p></div>
+            <div class="card" style="margin-bottom:1rem;"><h3><i class="fas fa-file-alt"></i> Guides</h3><p>Download user manuals and quick start guides.</p></div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page-content">
+        <div style="max-width:800px; margin:2rem auto; padding:0 2rem;">
+            <h1 style="font-size:2.5rem; color:#1e3a8a; margin-bottom:2rem;">Contact Us</h1>
+            <div class="card">
+                <form>
+                    <div style="margin-bottom:1rem;"><label style="display:block; font-weight:600; margin-bottom:0.5rem;">Name</label><input type="text" style="width:100%; padding:0.8rem; border:1px solid #e2e8f0; border-radius:1rem;"></div>
+                    <div style="margin-bottom:1rem;"><label style="display:block; font-weight:600; margin-bottom:0.5rem;">Email</label><input type="email" style="width:100%; padding:0.8rem; border:1px solid #e2e8f0; border-radius:1rem;"></div>
+                    <div style="margin-bottom:1rem;"><label style="display:block; font-weight:600; margin-bottom:0.5rem;">Message</label><textarea rows="5" style="width:100%; padding:0.8rem; border:1px solid #e2e8f0; border-radius:1rem;"></textarea></div>
+                    <button class="analyze-main-btn" style="width:auto; padding:0.8rem 2rem;" onclick="alert('Message sent (demo)'); return false;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; margin-bottom:2rem;">
+            <div><h4 style="margin-bottom:1rem;">Quick Links</h4><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none; cursor:pointer;" onclick="showPage('home')">Home</a><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none; cursor:pointer;" onclick="showPage('services')">Services</a><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none; cursor:pointer;" onclick="showPage('faq')">FAQ</a></div>
+            <div><h4 style="margin-bottom:1rem;">Support</h4><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none; cursor:pointer;" onclick="showPage('help')">Help</a><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none; cursor:pointer;" onclick="showPage('contact')">Contact</a></div>
+            <div><h4 style="margin-bottom:1rem;">Legal</h4><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none;">Privacy Policy</a><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none;">Terms</a></div>
+            <div><h4 style="margin-bottom:1rem;">Follow Us</h4><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none;"><i class="fab fa-twitter"></i> Twitter</a><a style="display:block; color:#64748b; margin-bottom:0.5rem; text-decoration:none;"><i class="fab fa-linkedin"></i> LinkedIn</a></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:2rem; border-top:1px solid #e2e8f0;">
+            <div>© 2026 Credit Card Fraud Detection Portal. Built with ❤</div>
+            <div style="display:flex; align-items:center; gap:0.5rem; background:#f1f5f9; padding:0.5rem 1rem; border-radius:2rem;"><i class="fas fa-lock"></i> 256-bit SSL Secured</div>
+        </div>
+    </footer>
+
+    <script>
+        // User session
+        let loggedInUser = null;
+        
+        // Show different pages
+        function showPage(page) {
+            document.querySelectorAll('.page-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(page + 'Page').classList.add('active');
+        }
+        
+        // Login modal
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function hideLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'shrutik' && password === 'shruti@123') {
+                loggedInUser = { name: 'Shruti Kumari' };
+                document.getElementById('userDisplay').style.display = 'inline';
+                document.getElementById('userDisplay').innerText = 'Welcome, Shruti';
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                hideLoginModal();
+                showPage('home');
+            } else {
+                document.getElementById('loginError').innerText = 'Invalid credentials';
+            }
+        }
+        
+        function logout() {
+            loggedInUser = null;
+            document.getElementById('userDisplay').style.display = 'none';
+            document.getElementById('loginBtn').style.display = 'inline-block';
+            document.getElementById('logoutBtn').style.display = 'none';
+        }
+        
+        // Quick fill
+        function quickFill(type) {
+            if (type === 'normal') {
+                document.getElementById('cardLast4').value = '8520';
+                document.getElementById('amount').value = '6546';
+                document.getElementById('merchant').value = 'super market';
+                document.getElementById('location').value = 'mumbai';
+            } else if (type === 'large') {
+                document.getElementById('cardLast4').value = '5452';
+                document.getElementById('amount').value = '1500000';
+                document.getElementById('merchant').value = 'amazon';
+                document.getElementById('location').value = 'online';
+            } else if (type === 'high') {
+                document.getElementById('cardLast4').value = '8965';
+                document.getElementById('amount').value = '5000000';
+                document.getElementById('merchant').value = 'unknown';
+                document.getElementById('location').value = 'russia';
+            }
+        }
+        
+        // Analyze transaction
+        function analyzeTransaction() {
+            const cardLast4 = document.getElementById('cardLast4').value || '5452';
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const merchant = document.getElementById('merchant').value || 'market';
+            const type = document.getElementById('type').value || 'Online';
+            const location = document.getElementById('location').value || 'delhi';
+            
+            let riskFactors = [];
+            if (amount > 1000000) riskFactors.push('Unusually large amount');
+            if (location === 'russia' || location === 'nigeria' || location === 'unknown') riskFactors.push('High-risk location');
+            if (type === 'Wire Transfer' && amount > 500000) riskFactors.push('Large wire transfer');
+            if (merchant === 'unknown') riskFactors.push('Unknown merchant');
+            
+            let riskLevel = riskFactors.length === 0 ? 'Low' : (riskFactors.length === 1 ? 'Medium' : 'High');
+            document.getElementById('riskBadge').innerText = riskLevel + ' Risk';
+            document.getElementById('resultCard').innerText = '•••• •••• •••• ' + cardLast4.slice(-4);
+            document.getElementById('resultAmount').innerText = '₹' + amount.toLocaleString('en-IN');
+            document.getElementById('resultMerchant').innerText = merchant;
+            document.getElementById('resultType').innerText = type;
+            document.getElementById('resultLocation').innerText = location;
+            document.getElementById('riskFactors').innerHTML = riskFactors.length ? '⚠ ' + riskFactors.join('<br>') : '✓ No risk factors detected';
+            
+            document.getElementById('resultPlaceholder').style.display = 'none';
+            document.getElementById('analysisResult').style.display = 'block';
+        }
+        
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
